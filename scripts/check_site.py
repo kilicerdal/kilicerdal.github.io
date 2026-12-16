@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 REQUIRED = {
-    'index.html': ['Application Features', 'Privacy and Contact'],
+    'index.html': ['From opportunity to conversation', 'Privacy and Contact'],
     'privacy.html': ['Information Accessed', 'How Information Is Used', 'Data Storage and Processing', 'Data Sharing', 'Security', 'Data Retention and Deletion', 'Contact'],
     'terms.html': ['Application Purpose', 'Authorized Use', 'Google Services', 'AI-Generated Results', 'Availability', 'Privacy', 'Contact'],
 }
