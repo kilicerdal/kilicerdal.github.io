@@ -3,42 +3,587 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recruiter AI Dashboard</title>
+  <meta name="description" content="A personal project by Erdal Kilic: a local-AI-assisted workflow for organizing recruitment opportunities and job matches.">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recruiter AI Dashboard — Erdal Kilic">
+  <meta property="og:description" content="A personal project for organizing recruitment opportunities and reviewing job matches with local AI.">
+  <title>Recruiter AI Dashboard — Erdal Kilic</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172a3a;
+      background: #f5f4ef;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #172a3a;
+      --muted: #526271;
+      --paper: #fffefa;
+      --line: #d8dedb;
+      --green: #c6f2d8;
+      --blue: #183b55;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      line-height: 1.6;
+    }
+
+    a { color: #145a45; }
+    a:hover { color: #0b3e30; }
+    a:focus-visible {
+      outline: 3px solid #d27b24;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 1;
+      padding: 0.65rem 0.9rem;
+      transform: translateY(-160%);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .shell {
+      width: min(1080px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem;
+    }
+
+    .owner {
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .site-nav a { color: var(--muted); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      margin-top: 1.25rem;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      border-radius: 1.25rem;
+      background: var(--blue);
+      color: #f8fbf8;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow.dark { color: #145a45; }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 1.2rem;
+      font-size: clamp(2.35rem, 5.5vw, 4.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-bottom: 1.6rem;
+      color: #e1e9e9;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--green);
+      border-radius: 0.45rem;
+      background: var(--green);
+      color: #123528;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      border-color: #9fb6bf;
+      background: transparent;
+      color: #fff;
+    }
+
+    .project-card {
+      padding: 1.4rem;
+      border: 1px solid #527084;
+      border-radius: 0.85rem;
+      background: #204761;
+    }
+
+    .project-card h2 {
+      margin-bottom: 1.1rem;
+      font-size: 1.05rem;
+    }
+
+    .project-card dl { margin: 0; }
+    .project-card dt {
+      margin-top: 0.9rem;
+      color: #bbd0d0;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-card dd {
+      margin: 0.15rem 0 0;
+      font-weight: 600;
+    }
+
+    .review-note {
+      margin: 1rem 0 0;
+      color: #cfdbdc;
+      font-size: 0.8rem;
+    }
+
+    .content-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0.55rem;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p, .feature-card p, .step p {
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: var(--paper);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    .feature-card p { margin-bottom: 0; }
+
+    .preview-section { padding-top: 0; }
+
+    .dashboard-preview {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: var(--paper);
+      box-shadow: 0 16px 40px rgb(23 42 58 / 8%);
+    }
+
+    figure { margin: 0; }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: #f0f3ef;
+    }
+
+    .preview-bar strong { font-size: 0.95rem; }
+
+    .sample-label {
+      color: #526271;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .preview-content { padding: clamp(1rem, 3vw, 1.6rem); }
+
+    .preview-content h3 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .sample-list {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sample-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.55rem;
+    }
+
+    .sample-item strong, .sample-item span { display: block; }
+    .sample-item strong { font-size: 0.95rem; }
+    .sample-item span { color: var(--muted); font-size: 0.82rem; }
+
+    .sample-status {
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: #e5eee8;
+      color: #174b39 !important;
+      font-size: 0.75rem !important;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .preview-caption {
+      margin: 0;
+      padding: 0 1.25rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .step {
+      padding-top: 1rem;
+      border-top: 2px solid #7dbb9c;
+    }
+
+    .step-number {
+      margin-bottom: 0.65rem;
+      color: #145a45;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .step h3 { margin-bottom: 0.4rem; }
+    .step p { margin-bottom: 0; }
+
+    .scope {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border-radius: 1rem;
+      background: #e5eee8;
+    }
+
+    .scope h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .scope p {
+      max-width: 680px;
+      margin-bottom: 0;
+      color: #3e554b;
+    }
+
+    .scope a { font-weight: 700; }
+
+    .contact {
+      padding-block: 0 4rem;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-box h2 {
+      margin-bottom: 0.25rem;
+      font-size: 1.3rem;
+    }
+
+    .contact-box p { margin-bottom: 0; color: var(--muted); }
+    .contact-box > a { font-weight: 700; }
+
+    footer {
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 2rem, 560px); }
+      .site-header { min-height: 68px; }
+      .site-nav { gap: 0.85rem; font-size: 0.85rem; }
+      .hero { grid-template-columns: 1fr; margin-top: 0.5rem; }
+      .project-card { max-width: 420px; }
+      .workflow { grid-template-columns: 1fr; gap: 1.5rem; }
+      .scope { grid-template-columns: 1fr; gap: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .shell { width: calc(100% - 1.5rem); }
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 0.8rem;
+      }
+      .site-nav { flex-wrap: wrap; gap: 0.3rem 0.85rem; }
+      .hero { padding: 1.5rem; border-radius: 0.8rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .preview-bar { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
+      .sample-item { grid-template-columns: 1fr; gap: 0.45rem; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Recruiter AI Dashboard</h1>
-  <p><strong>Last reviewed:</strong> <time datetime="2026-11-18">November 18, 2026</time> by Erdal Kilic. Review scope: static-site wording, structure and links only.</p>
-  <p>This is a static information site for a separate private application. These pages do not host the application or access accounts. The information below covers the Google Sheets dashboard integration already described here; it does not describe or certify other private workflows.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="owner" href="#main">Erdal Kilic <span aria-hidden="true">/</span> Project</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#workflow">How it works</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
 
-  <p>
-    Recruiter AI Dashboard is a personal automation application
-    designed to organize recruitment opportunities, analyze job
-    descriptions, and generate job-matching dashboards.
-  </p>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Personal project · Recruitment workflow</p>
+        <h1 id="page-title">Organizing job opportunities with Python and local AI</h1>
+        <p class="hero-copy">
+          I built Recruiter AI Dashboard to make job searching more organized by bringing opportunities, job descriptions, and AI-assisted matching results into one place.
+        </p>
+        <div class="actions">
+          <a class="button" href="#workflow">Explore the workflow</a>
+          <a class="button secondary" href="privacy.html">Privacy and data use</a>
+        </div>
+        <p class="review-note">
+          <strong>Last reviewed:</strong> <time datetime="2026-11-18">November 18, 2026</time>
+          by Erdal Kilic. Review scope: static-site wording, structure and links only.
+          <strong>Page updated:</strong> December 16, 2026.
+        </p>
+      </div>
+      <aside class="project-card" aria-label="Project details">
+        <h2>Project at a glance</h2>
+        <dl>
+          <dt>Purpose</dt>
+          <dd>Organize and compare opportunities</dd>
+          <dt>Analysis</dt>
+          <dd>Local Python and Ollama AI</dd>
+          <dt>Dashboard data</dt>
+          <dd>Authorized Google Sheets integration</dd>
+          <dt>Availability</dt>
+          <dd>Personal use, not a public service</dd>
+        </dl>
+      </aside>
+    </section>
 
-  <h2>Application Features</h2>
-  <ul>
-    <li>Organizes recruitment opportunities.</li>
-    <li>Analyzes job descriptions using local AI.</li>
-    <li>Generates job-matching scores and dashboards.</li>
-    <li>Synchronizes authorized dashboard data with Google Sheets.</li>
-  </ul>
+    <section class="content-section" aria-labelledby="features-title">
+      <div class="section-heading">
+        <p class="eyebrow dark">The project</p>
+        <h2 id="features-title">Application Features</h2>
+        <p>
+          A focused workflow to keep opportunity details together and make
+          job-description review easier.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Opportunity organization</h3>
+          <p>Keep recruitment opportunities and related records organized.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Job-description analysis</h3>
+          <p>Analyze job descriptions with locally run AI.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Job-match dashboard</h3>
+          <p>Review generated matching scores and results in a dashboard.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Sheets synchronization</h3>
+          <p>Synchronize authorized dashboard data with Google Sheets.</p>
+        </article>
+      </div>
+    </section>
 
-  <h2>Privacy and Contact</h2>
-  <p>
-    The application is intended for personal use and is not
-    offered as a public recruitment service.
-  </p>
+    <section class="content-section preview-section" aria-labelledby="preview-title">
+      <div class="section-heading">
+        <p class="eyebrow dark">Illustrative preview</p>
+        <h2 id="preview-title">A sample opportunity list</h2>
+        <p>
+          Synthetic entries show the kind of information a dashboard might
+          organize; they are not real records or results from the application.
+        </p>
+      </div>
+      <figure class="dashboard-preview" aria-label="Illustrative dashboard preview containing synthetic opportunity entries">
+        <div class="preview-bar">
+          <strong>Opportunity review</strong>
+          <span class="sample-label">SYNTHETIC SAMPLE DATA</span>
+        </div>
+        <div class="preview-content">
+          <h3>Recent opportunities</h3>
+          <ul class="sample-list">
+            <li class="sample-item">
+              <div>
+                <strong>Operations Analyst</strong>
+                <span>Example organization · Added recently</span>
+              </div>
+              <span class="sample-status">Review details</span>
+            </li>
+            <li class="sample-item">
+              <div>
+                <strong>Data Coordinator</strong>
+                <span>Sample company · Added recently</span>
+              </div>
+              <span class="sample-status">Compare requirements</span>
+            </li>
+          </ul>
+        </div>
+        <figcaption class="preview-caption">
+          Concept illustration only—not a screenshot of the private application.
+        </figcaption>
+      </figure>
+    </section>
 
-  <p>
-    Contact: erdal.kilic.us@gmail.com
-  </p>
+    <section id="workflow" class="content-section" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <p class="eyebrow dark">A simple flow</p>
+        <h2 id="workflow-title">How it works</h2>
+        <p>
+          The public site only describes the separate application; it does not
+          connect to accounts or run the workflow.
+        </p>
+      </div>
+      <div class="workflow">
+        <article class="step">
+          <p class="step-number">01 / ORGANIZE</p>
+          <h3>Bring opportunities together</h3>
+          <p>Recruitment-related records are read from authorized spreadsheets.</p>
+        </article>
+        <article class="step">
+          <p class="step-number">02 / ANALYZE</p>
+          <h3>Review job descriptions</h3>
+          <p>Local Python and Ollama processing generate job-matching results.</p>
+        </article>
+        <article class="step">
+          <p class="step-number">03 / COMPARE</p>
+          <h3>Use the dashboard</h3>
+          <p>Review results and synchronize relevant data with authorized Sheets.</p>
+        </article>
+      </div>
+    </section>
 
-  <p>
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="terms.html">Terms of Service</a>
-  </p>
-</main>
+    <section class="content-section" aria-labelledby="limits-title">
+      <div class="section-heading">
+        <p class="eyebrow dark">Limitations</p>
+        <h2 id="limits-title">Use generated matches as a starting point</h2>
+        <p>
+          Job-match scores and recommendations are AI-generated and may be
+          inaccurate. Review the underlying job details and independently
+          verify opportunities; the score is not a guarantee or a substitute
+          for your judgment.
+        </p>
+      </div>
+    </section>
+
+    <section class="scope" aria-labelledby="scope-title">
+      <div>
+        <h2 id="scope-title">A personal-use project</h2>
+        <p>
+          This site describes a separate private application that is not
+          offered as a public recruitment service.
+          This static information site is not the application, has no public
+          demo or account connection, and does not access personal data.
+        </p>
+      </div>
+      <a href="terms.html">Read the terms of service</a>
+    </section>
+
+    <section class="contact content-section" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <p class="eyebrow dark">More information</p>
+        <h2 id="contact-title">Privacy and Contact</h2>
+        <p>
+          Learn what the separate application accesses and how its information
+          is handled, or get in touch with a question.
+        </p>
+      </div>
+      <div class="contact-box">
+        <div>
+          <h2>Questions about the project?</h2>
+          <p>Contact Erdal Kilic.</p>
+        </div>
+        <a href="mailto:erdal.kilic.us@gmail.com">erdal.kilic.us@gmail.com</a>
+      </div>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Erdal Kilic · Recruiter AI Dashboard · Personal project</div>
+  </footer>
 </body>
 </html>
