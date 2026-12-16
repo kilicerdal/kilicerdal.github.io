@@ -178,7 +178,7 @@
 
     .review-note {
       margin: 1rem 0 0;
-      color: #cfdbdc;
+      color: var(--muted);
       font-size: 0.8rem;
     }
 
@@ -419,11 +419,6 @@
           <a class="button" href="#workflow">Explore the workflow</a>
           <a class="button secondary" href="privacy.html">Privacy and data use</a>
         </div>
-        <p class="review-note">
-          <strong>Last reviewed:</strong> <time datetime="2026-11-18">November 18, 2026</time>
-          by Erdal Kilic. Review scope: static-site wording, structure and links only.
-          <strong>Page updated:</strong> December 16, 2026.
-        </p>
       </div>
       <aside class="project-card" aria-label="Project details">
         <h2>Project at a glance</h2>
@@ -593,7 +588,14 @@
   </main>
 
   <footer>
-    <div class="shell">Erdal Kilic · Recruiter AI Dashboard · Personal project</div>
+    <div class="shell">
+      <p>Erdal Kilic · Recruiter AI Dashboard · Personal project</p>
+      <p class="review-note">
+        <strong>Page updated:</strong> December 16, 2026.<br>
+        <strong>Last reviewed:</strong> <time datetime="2026-11-18">November 18, 2026</time>
+        by Erdal Kilic. Review scope: static-site wording, structure and links only.
+      </p>
+    </div>
   </footer>
 </body>
 </html>
