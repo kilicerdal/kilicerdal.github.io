@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A personal project by Erdal Kilic: a local-AI-assisted workflow for organizing recruitment opportunities and job matches.">
+  <meta name="description" content="Explore Erdal Kilic’s recruiter automation project: local AI job matching, a private career assistant, illustrative examples, and website testing evidence.">
   <meta name="theme-color" content="#f5f4ef">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Recruiter AI Dashboard — Erdal Kilic">
-  <meta property="og:description" content="A personal project for organizing recruitment opportunities and reviewing job matches with local AI.">
+  <meta property="og:description" content="Local AI job matching, a private career assistant, and a practical look at the workflow and testing evidence.">
+  <meta property="og:url" content="https://kilicerdal.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Recruiter AI Dashboard — Erdal Kilic">
+  <meta name="twitter:description" content="Explore the workflow, sample dashboard, and website testing evidence behind Erdal Kilic’s personal recruiter automation project.">
+  <link rel="canonical" href="https://kilicerdal.github.io/">
   <title>Recruiter AI Dashboard — Erdal Kilic</title>
   <style>
     :root {
@@ -394,6 +399,59 @@
       .sample-item { grid-template-columns: 1fr; gap: 0.45rem; }
       .contact-box { align-items: flex-start; flex-direction: column; }
     }
+
+    /* Full polish preview: layout, evidence and navigation. */
+    html { scroll-padding-top: 1.5rem; }
+    .site-header { flex-wrap: wrap; padding-block: 1rem; }
+    .site-nav { flex-wrap: wrap; }
+    .site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .button:hover { background: #b3e9ca; color: #123528; }
+    .button.secondary:hover { background: #294e67; color: white; }
+    a:focus-visible { outline-color: #a84b0a; }
+    .hero a:focus-visible { outline-color: #ffcb85; }
+    .content-section { padding-block: clamp(2.5rem, 6vw, 4rem); }
+    .preview-section { padding-top: 0; }
+    .conversation-intro { margin-bottom: 1.25rem; }
+    .conversation-stack { max-width: 850px; display: grid; gap: 1rem; }
+    .conversation-card { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; }
+    .conversation-card h3 { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .conversation-card p { margin-bottom: 0.8rem; }
+    .conversation-card p:last-child { margin-bottom: 0; }
+    .question-card { background: #e8eeeb; margin-right: clamp(0rem, 4vw, 3rem); }
+    .answer-card { background: var(--paper); margin-left: clamp(0rem, 4vw, 3rem); border-left: 4px solid #42775c; }
+    .illustration-note { color: var(--muted); font-size: 0.88rem; }
+    .sample-list { gap: 1rem; }
+    .sample-item { align-items: start; padding: 1.25rem; gap: 1.5rem; }
+    .sample-item strong { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .sample-item span { font-size: 0.9rem; }
+    .sample-item b { display: block; color: var(--ink); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .skill-match, .skill-review, .next-action { margin-top: 0.8rem; padding-left: 0.8rem; border-left: 3px solid #9bb3a5; }
+    .skill-review { border-left-color: #a16b2a; }
+    .next-action { border-left-color: #6d8598; }
+    .evidence-links { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; margin-top: 1.5rem; }
+    .evidence-links a { font-weight: 700; padding-block: 0.4rem; text-underline-offset: 4px; }
+    .footer-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; }
+    .footer-top p { margin-bottom: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+    .footer-links a { padding-block: 0.5rem; }
+    .review-note { line-height: 1.8; }
+    .contact { padding-top: 0; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .project-card { max-width: none; }
+    }
+    @media (max-width: 720px) {
+      .site-header { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
+      .site-nav { column-gap: 1.25rem; row-gap: 0; }
+    }
+    @media (max-width: 480px) {
+      .actions { flex-direction: column; align-items: stretch; }
+      .question-card, .answer-card { margin-inline: 0; }
+      .sample-item { grid-template-columns: 1fr; padding: 1rem; }
+      .sample-status { justify-self: start; }
+      .footer-top { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -401,11 +459,10 @@
   <header class="site-header shell">
     <a class="owner" href="#main">Erdal Kilic <span aria-hidden="true">/</span> Project</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="#workflow">How it works</a>
+      <a href="#why">Overview</a>
       <a href="#preview">Sample dashboard</a>
       <a href="#testing">Website testing</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -419,7 +476,7 @@
         </p>
         <div class="actions">
           <a class="button" href="#preview">See the sample dashboard</a>
-          <a class="button secondary" href="privacy.html">Privacy and data use</a>
+          <a class="button secondary" href="#contact">Contact Erdal</a>
         </div>
       </div>
       <aside class="project-card" aria-label="Project details">
@@ -449,15 +506,21 @@
     </section>
 
     <section id="recruiter-conversation" class="content-section" aria-labelledby="conversation-title">
-      <div class="section-heading">
+      <div class="section-heading conversation-intro">
         <p class="eyebrow dark">Illustrative conversation</p>
         <h2 id="conversation-title">What recruiters can ask</h2>
-        <p><strong>Recruiter:</strong></p>
+      </div>
+      <div class="conversation-stack">
+        <article class="conversation-card question-card" aria-labelledby="recruiter-label">
+          <h3 id="recruiter-label">Recruiter</h3>
         <p>“Where does Erdal’s experience align with a Senior SDET role requiring Java, API testing, and Playwright?”</p>
-        <p><strong>Illustrative assistant response:</strong></p>
+        </article>
+        <article class="conversation-card answer-card" aria-labelledby="assistant-label">
+          <h3 id="assistant-label">Illustrative assistant response</h3>
         <p>“Erdal’s documented experience includes Java automation, API validation with REST Assured, and Playwright testing. At DTCC, his work includes 300+ automated regression scenarios and validation of 20+ APIs and integrated services.</p>
         <p>A job description would help identify the relevant experience and any requirements that need Erdal’s confirmation.”</p>
-        <p><em>Illustrative conversation based on documented experience. This is not a recorded assistant response.</em></p>
+        </article>
+        <p class="illustration-note"><em>Illustrative conversation based on documented experience. This is not a recorded assistant response.</em></p>
       </div>
     </section>
 
@@ -506,9 +569,9 @@
               <div>
                 <strong>Senior SDET</strong>
                 <span>Agency: Example Agency A</span>
-                <span>Matched Skills: Java, Playwright, API testing</span>
-                <span>Skills to Verify: Performance testing</span>
-                <span>Recommended Action: Review the performance testing requirements.</span>
+                <span class="skill-match"><b>Matched skills</b> Java, Playwright, API testing</span>
+                <span class="skill-review"><b>Skills to verify</b> Performance testing</span>
+                <span class="next-action"><b>Recommended action</b> Review the performance testing requirements.</span>
               </div>
               <span class="sample-status">Fictional example</span>
             </li>
@@ -516,9 +579,9 @@
               <div>
                 <strong>QA Automation Engineer</strong>
                 <span>Agency: Example Agency B</span>
-                <span>Matched Skills: Selenium, SQL, REST Assured</span>
-                <span>Skills to Verify: CI/CD integration</span>
-                <span>Recommended Action: Review the CI/CD responsibilities.</span>
+                <span class="skill-match"><b>Matched skills</b> Selenium, SQL, REST Assured</span>
+                <span class="skill-review"><b>Skills to verify</b> CI/CD integration</span>
+                <span class="next-action"><b>Recommended action</b> Review the CI/CD responsibilities.</span>
               </div>
               <span class="sample-status">Fictional example</span>
             </li>
@@ -539,6 +602,10 @@
         <p>I use automated Python checks to validate the homepage, privacy policy, and terms pages.</p>
         <p>The tests go beyond checking that the current pages pass. They deliberately introduce broken links, missing page anchors, malformed HTML, and missing disclosure headings, then verify that the checker catches them. Additional tests check that future review dates and embedded scripts are rejected.</p>
         <p>These checks cover the public information website. Testing the private dashboard’s data synchronization and AI matching requires separate application-level evidence.</p>
+        <div class="evidence-links">
+          <a href="https://github.com/kilicerdal/kilicerdal.github.io/blob/main/tests/test_site.py">View the tests <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/kilicerdal/kilicerdal.github.io/actions/workflows/static-site.yml">View validation runs <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -570,7 +637,15 @@
 
   <footer>
     <div class="shell">
-      <p>Erdal Kilic · Recruiter AI Dashboard · Personal project</p>
+      <div class="footer-top">
+        <p>Erdal Kilic · Recruiter AI Dashboard · Personal project</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="mailto:erdal.kilic.us@gmail.com">Email Erdal</a>
+          <a href="https://www.linkedin.com/in/erdalkilic/">LinkedIn</a>
+        </nav>
+      </div>
       <p class="review-note">
         <strong>Page updated:</strong> December 16, 2026.<br>
         <strong>Last reviewed:</strong> <time datetime="2026-11-18">November 18, 2026</time>
